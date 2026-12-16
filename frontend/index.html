@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AutoGallery</title>
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/form_style.css">
+    <link rel="stylesheet" href="./css/list-style.css">
+    <link rel="stylesheet" href="./css/modal-window.css">
+    <script src="js/index.js" defer ></script>
+</head>
+<body>
+<header class="header">
+    <h1>AutoGallery</h1>
+</header>
+<div class="container">
+<aside>
+    <h2>Add Car</h2>cp -R ~/WebStormProjects/lab3-web frontend
+
+    <form id="car-form">
+        <div>
+            <label for="car-brand">Brand</label>
+            <input type="text" id="car-brand" name="car-brand" placeholder="BMW">
+        </div>
+        <div>
+            <label for="car-model">Model</label>
+            <input type="text" id="car-model" name="car-model" placeholder="5 series">
+        </div>
+        <div>
+            <label for="car-year">Year</label>
+            <input type="number" id="car-year" name="car-year" placeholder="2025">
+        </div>
+        <div>
+            <label for="car-price">Price</label>
+            <input type="number" id="car-price" name="car-price" placeholder="$25000">
+        </div>
+        <div>
+            <label for="car-color">Color</label>
+            <input type="color" id="car-color" name="car-color" placeholder="Black">
+        </div>
+        <div>
+            <label for="car-image">Image</label>
+            <input type="text" id="car-image" name="car-image" placeholder="http://">
+        </div>
+        <div>
+            <button type="submit">Add</button>
+        </div>
+    </form>
+</aside>
+    <main>
+        <h2>Cars</h2>
+        <div class="controls-container">
+            <!-- Блок пошуку (ми його вже мали) -->
+            <div class="total-container">
+                <h3>Total Price:
+                <span id="total-price-display">$0</span></h3>
+            </div>
+
+            <div class="search-container">
+                <label for="search-input">Пошук:</label>
+                <input type="search" id="search-input" placeholder="Введіть бренд або модель...">
+            </div>
+
+            <!-- НОВИЙ Блок сортування -->
+            <div class="sort-container">
+                <label for="sort-select">Сортувати за:</label>
+                <select id="sort-select">
+                    <option value="default">За замовчуванням</option>
+                    <option value="price-asc">Ціна (від дешевих)</option>
+                    <option value="price-desc">Ціна (від дорогих)</option>
+                    <option value="year-desc">Рік (новіші)</option>
+                    <option value="year-asc">Рік (старіші)</option>
+                </select>
+            </div>
+        </div>
+        <div id="car-list">
+            <script></script>
+            <p>Loading...</p>
+        </div>
+    </main>
+</div>
+
+<div id="edit-modal-overlay" class="modal-overlay hidden">
+    <div class="modal-content">
+        <h2 class="modal-title">Edit Car</h2>
+        <form id="edit-form">
+            <input type="hidden" id="edit-car-id" name="id">
+            <div>
+                <label for="edit-car-brand">Brand</label>
+                <input type="text" id="edit-car-brand" name="car-brand" placeholder="BMW">
+
+            </div>
+            <div>
+                <label for="edit-car-model">Model</label>
+                <input type="text" id="edit-car-model" name="model" required>
+            </div>
+            <div>
+                <label for="edit-car-year">Year</label>
+                <input type="number" id="edit-car-year" name="year" required>
+            </div>
+            <div>
+                <label for="edit-car-price">Price ($)</label>
+                <input type="number" id="edit-car-price" name="price" required>
+            </div>
+            <div class="buttons-modal">
+                <button type="submit" id="save-changes-btn"> Save Changes</button>
+                <button type="button" id="cancel-changes-btn"> Cancel</button>
+            </div>
+
+
+        </form>
+
+    </div>
+</div>
+</body>
+</html>

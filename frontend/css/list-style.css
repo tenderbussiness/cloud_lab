@@ -1,0 +1,65 @@
+main {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+/* Контейнер для карток */
+#car-list {
+    display: grid;
+    /* Адаптивні колонки для карток */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Стиль для картки авто (додамо пізніше) */
+.car-card {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    overflow: hidden; /* Щоб обрізати зображення */
+}
+.car-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+.car-card-content {
+    padding: 15px;
+}
+.car-card-content h3 {
+    margin: 0 0 10px 0;
+}
+.car-card-content p {
+    margin: 5px 0;
+    color: #555;
+}
+.btn-delete-car{
+    background-color: #dc3545; /* Червоний */
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+}
+.btn-delete-car:hover{
+    background-color: #c82333;
+}
+.search-container {
+    margin-bottom: 20px;
+}
+.search-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+.search-container input {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}

@@ -1,0 +1,68 @@
+body
+{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 20px;
+}
+header {
+    background-color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+h1,h2
+{
+color: #333;
+}
+.container
+{
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+}
+/* ... (твій стиль для .search-container input, .sort-container select) ... */
+
+.total-container {
+    background-color: #f0f3f5; /* Трохи інший фон */
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: right; /* Вирівнюємо по правому краю */
+}
+.total-container h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #444;
+    font-weight: 600;
+}
+#total-price-display {
+    font-weight: bold;
+    font-size: 20px;
+    color: #007bff; /* Синій, як у кнопці */
+}
+/* ... (твій стиль для .search-container input) ... */
+
+/* TODO: ДОДАЙ ЦІ НОВІ СТИЛІ */
+.controls-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Дві колонки однакової ширини */
+    gap: 20px; /* Проміжок між ними */
+    margin-bottom: 20px;
+}
+
+.search-container label, .sort-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.search-container input, .sort-container select {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
