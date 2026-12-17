@@ -2,6 +2,12 @@
 
 resource "aws_ecs_cluster" "main" {
   name = "${var.project}-cluster"
+
+  # Лаба 2: метрики RunningTaskCount / DesiredTaskCount у ECS/ContainerInsights
+  setting {
+    name  = "containerInsights"
+    value = "enabled"
+  }
 }
 
 resource "aws_cloudwatch_log_group" "app" {

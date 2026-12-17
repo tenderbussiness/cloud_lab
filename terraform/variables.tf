@@ -46,6 +46,12 @@ variable "autoscaling_cpu_target" {
   default     = 60
 }
 
+variable "alarm_cpu_threshold" {
+  description = "Поріг CPU для alarm, %"
+  type        = number
+  default     = 70
+}
+
 variable "container_port" {
   description = "Порт, на якому слухає Spring Boot"
   type        = number
