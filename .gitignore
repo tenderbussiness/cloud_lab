@@ -37,3 +37,7 @@ build/
 *.tfstate.*
 .terraform/
 .DS_Store
+
+# Terraform plan files
+*.tfplan
+tfplan
