@@ -37,6 +37,20 @@ GitHub push у main ──> GitHub Actions ──OIDC──> ECR (образ) �
 NAT Gateway не використовується (≈ $35/міс): ECS-задачі стоять у публічних підмережах з публічною IP,
 але вхідний трафік до них дозволений лише з ALB. ECR зберігає лише 5 останніх образів.
 
+## Лабораторна 2: масштабування, моніторинг, кешування
+
+| Завдання | Що зроблено | Документ |
+|---|---|---|
+| 1. Автомасштабування | Target tracking за CPU 60 %, 1–3 задачі, cooldown 60/180 с | [docs/AUTOSCALING.md](docs/AUTOSCALING.md) |
+| 2. Тест навантаження | k6: 1 POST + 9 GET, 2.5 хв ramp-up, 5 хв steady, 2 хв ramp-down | [docs/LOADTEST.md](docs/LOADTEST.md) |
+| 3. Моніторинг | Дашборд CloudWatch (6 графіків), Container Insights | [terraform/dashboard.tf](terraform/dashboard.tf) |
+| 4. Сповіщення | Alarm CPU > 70 % і p95 > 500 мс → SNS → email | [docs/ALERTS.md](docs/ALERTS.md) |
+| 5. Кешування | Redis-sidecar, cache-aside, TTL 30 с: p95 −46 %, звернень до БД −86 % | [docs/CACHE.md](docs/CACHE.md) |
+
+```bash
+VUS=130 LABEL=cache ./loadtest/run.sh   # тест навантаження однією командою
+```
+
 ## Локальний запуск (Docker Compose)
 
 ```bash

@@ -1,0 +1,13 @@
+{
+  "label": "cache",
+  "vus": 130,
+  "requests": 360771,
+  "rps": 632.7,
+  "writes": 36077,
+  "reads": 324693,
+  "error_rate_pct": 0,
+  "p50_ms": 44.3,
+  "p95_ms": 110.1,
+  "p99_ms": 204.6,
+  "max_ms": 1123.3
+}
