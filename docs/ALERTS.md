@@ -41,8 +41,15 @@ Email задається змінною `alert_email` у `terraform/terraform.tf
 
 ### Знімки листів
 
-![Лист ALARM](img/email-alarm.png)
-![Лист OK](img/email-ok.png)
+Прогін без кешу: ALARM о 23:11:29 (точки 73.8 % і 78.6 %) і OK о 23:15:29.
+
+![Лист ALARM, без кешу](img/email-alarm.png)
+![Лист OK, без кешу](img/email-ok.png)
+
+Прогін з кешем: ALARM о 23:46:29 (точки 87.5 % і 77.9 %) і OK о 23:51:29.
+
+![Лист ALARM, з кешем](img/email-alarm-cache.png)
+![Лист OK, з кешем](img/email-ok-cache.png)
 
 ## Оцінка
 
