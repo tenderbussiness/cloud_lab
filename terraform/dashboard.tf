@@ -15,11 +15,11 @@ resource "aws_cloudwatch_dashboard" "main" {
       {
         type = "metric", x = 0, y = 0, width = 12, height = 6
         properties = {
-          title   = "1. Кількість задач ECS: Running vs Desired"
-          region  = local.region
-          period  = local.dash_period
-          stat    = "Average"
-          view    = "timeSeries"
+          title  = "1. Кількість задач ECS: Running vs Desired"
+          region = local.region
+          period = local.dash_period
+          stat   = "Average"
+          view   = "timeSeries"
           metrics = [
             concat(["ECS/ContainerInsights", "RunningTaskCount"], local.ecs_dims, [{ label = "Running" }]),
             concat(["ECS/ContainerInsights", "DesiredTaskCount"], local.ecs_dims, [{ label = "Desired" }]),
@@ -30,10 +30,10 @@ resource "aws_cloudwatch_dashboard" "main" {
       {
         type = "metric", x = 12, y = 0, width = 12, height = 6
         properties = {
-          title   = "2. CPU сервісу, % (ціль масштабування ${var.autoscaling_cpu_target}%)"
-          region  = local.region
-          period  = local.dash_period
-          view    = "timeSeries"
+          title  = "2. CPU сервісу, % (ціль масштабування ${var.autoscaling_cpu_target}%)"
+          region = local.region
+          period = local.dash_period
+          view   = "timeSeries"
           metrics = [
             concat(["AWS/ECS", "CPUUtilization"], local.ecs_dims, [{ stat = "Average", label = "CPU avg" }]),
             concat(["AWS/ECS", "CPUUtilization"], local.ecs_dims, [{ stat = "Maximum", label = "CPU max" }]),
@@ -83,10 +83,10 @@ resource "aws_cloudwatch_dashboard" "main" {
       {
         type = "metric", x = 0, y = 12, width = 24, height = 6
         properties = {
-          title   = "6. Навантаження на базу RDS (для порівняння з кешем)"
-          region  = local.region
-          period  = local.dash_period
-          view    = "timeSeries"
+          title  = "6. Навантаження на базу RDS (для порівняння з кешем)"
+          region = local.region
+          period = local.dash_period
+          view   = "timeSeries"
           metrics = [
             ["AWS/RDS", "CPUUtilization", "DBInstanceIdentifier", aws_db_instance.postgres.identifier, { stat = "Average", label = "RDS CPU %" }],
             ["AWS/RDS", "DatabaseConnections", "DBInstanceIdentifier", aws_db_instance.postgres.identifier, { stat = "Average", label = "Connections", yAxis = "right" }],

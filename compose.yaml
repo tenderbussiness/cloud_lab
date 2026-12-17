@@ -24,14 +24,26 @@ services:
       DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
       DB_USER: ${POSTGRES_USER}
       DB_PASSWORD: ${POSTGRES_PASSWORD}
+      CACHE_TYPE: redis
+      REDIS_HOST: redis
+      CACHE_TTL_SECONDS: 30
     depends_on:
       db:
         condition: service_healthy
+      redis:
+        condition: service_started
     container_name: cloud-lab-backend
     restart: unless-stopped
     ports:
       - "8080:8080"
 
+
+  # Лаба 2: кеш
+  redis:
+    image: redis:7-alpine
+    container_name: cloud-lab-redis
+    restart: unless-stopped
+    command: ["redis-server", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
 
 volumes:
   postgres_data:
