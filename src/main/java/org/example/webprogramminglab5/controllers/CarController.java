@@ -20,7 +20,7 @@ public CarController(CarRepository carRepository) {
 @GetMapping
     public List<Car> getAllCars()
 {
-    return carRepository.findAll();
+    return carRepository.findTop100ByOrderByIdDesc();
 }
     @GetMapping("/{id}")
     public ResponseEntity<Car> getCarById(@PathVariable Long id) {
