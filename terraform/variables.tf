@@ -52,6 +52,12 @@ variable "alarm_cpu_threshold" {
   default     = 70
 }
 
+variable "alert_email" {
+  description = "Email для сповіщень SNS (задається в terraform.tfvars, не в git)"
+  type        = string
+  default     = ""
+}
+
 variable "container_port" {
   description = "Порт, на якому слухає Spring Boot"
   type        = number
