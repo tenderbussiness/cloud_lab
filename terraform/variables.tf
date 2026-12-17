@@ -28,6 +28,24 @@ variable "github_repo_with_ids" {
   default     = "tenderbussiness@99246700/cloud_lab@1497730238"
 }
 
+variable "autoscaling_min" {
+  description = "Мінімальна кількість задач ECS"
+  type        = number
+  default     = 1
+}
+
+variable "autoscaling_max" {
+  description = "Максимальна кількість задач ECS"
+  type        = number
+  default     = 3
+}
+
+variable "autoscaling_cpu_target" {
+  description = "Цільовий середній CPU сервісу, %"
+  type        = number
+  default     = 60
+}
+
 variable "container_port" {
   description = "Порт, на якому слухає Spring Boot"
   type        = number
