@@ -19,9 +19,14 @@ resource "aws_iam_role" "github_actions" {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
         }
-        # Лише гілка main саме цього репозиторію
+        # Лише гілка main саме цього репозиторію.
+        # GitHub тепер додає в sub числові ID власника й репозиторію:
+        # repo:owner@<id>/name@<id>:ref:refs/heads/main (старий формат теж дозволяємо)
         StringLike = {
-          "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = [
+            "repo:${var.github_repo}:ref:refs/heads/main",
+            "repo:${var.github_repo_with_ids}:ref:refs/heads/main",
+          ]
         }
       }
     }]

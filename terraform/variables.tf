@@ -22,6 +22,12 @@ variable "github_repo" {
   default     = "tenderbussiness/cloud_lab"
 }
 
+variable "github_repo_with_ids" {
+  description = "Той самий репозиторій у форматі sub-claim з ID: owner@<owner_id>/name@<repo_id>"
+  type        = string
+  default     = "tenderbussiness@99246700/cloud_lab@1497730238"
+}
+
 variable "container_port" {
   description = "Порт, на якому слухає Spring Boot"
   type        = number
