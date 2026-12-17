@@ -71,6 +71,10 @@ resource "aws_ecs_task_definition" "app" {
       { name = "PORT", value = tostring(var.container_port) },
       { name = "DB_URL", value = "jdbc:postgresql://${aws_db_instance.postgres.address}:5432/${var.db_name}" },
       { name = "DB_USER", value = var.db_username },
+      # Лаба 2: кеш. redis = cache-aside увімкнено, none = вимкнено (для порівняння)
+      { name = "CACHE_TYPE", value = var.cache_enabled ? "redis" : "none" },
+      { name = "CACHE_TTL_SECONDS", value = tostring(var.cache_ttl_seconds) },
+      { name = "REDIS_HOST", value = "localhost" },
     ]
 
     secrets = [
@@ -85,6 +89,24 @@ resource "aws_ecs_task_definition" "app" {
         awslogs-stream-prefix = "backend"
       }
     }
+    dependsOn = [{ containerName = "redis", condition = "START" }]
+    },
+    # Redis як sidecar-контейнер у тій самій задачі (безкоштовно, без ElastiCache).
+    # awsvpc: контейнери задачі ділять мережу, тож бекенд бачить Redis на localhost:6379
+    {
+      name      = "redis"
+      image     = "public.ecr.aws/docker/library/redis:7-alpine"
+      essential = false
+      memory    = 128
+      command   = ["redis-server", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
+      logConfiguration = {
+        logDriver = "awslogs"
+        options = {
+          awslogs-group         = aws_cloudwatch_log_group.app.name
+          awslogs-region        = "eu-north-1"
+          awslogs-stream-prefix = "redis"
+        }
+      }
   }])
 }
 

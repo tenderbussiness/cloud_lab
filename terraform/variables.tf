@@ -58,6 +58,18 @@ variable "alert_email" {
   default     = ""
 }
 
+variable "cache_enabled" {
+  description = "Чи вмикати Redis-кеш (false - прогін без кешу для порівняння)"
+  type        = bool
+  default     = true
+}
+
+variable "cache_ttl_seconds" {
+  description = "TTL записів у кеші, с"
+  type        = number
+  default     = 30
+}
+
 variable "container_port" {
   description = "Порт, на якому слухає Spring Boot"
   type        = number
