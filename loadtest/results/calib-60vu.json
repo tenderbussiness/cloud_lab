@@ -1,0 +1,13 @@
+{
+  "label": "calib-60vu",
+  "vus": 60,
+  "requests": 163191,
+  "rps": 286.1,
+  "writes": 16319,
+  "reads": 146871,
+  "error_rate_pct": 0,
+  "p50_ms": 43.1,
+  "p95_ms": 134.1,
+  "p99_ms": 281.9,
+  "max_ms": 1101.1
+}

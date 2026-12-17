@@ -1,0 +1,13 @@
+{
+  "label": "nocache",
+  "vus": 130,
+  "requests": 311401,
+  "rps": 544.2,
+  "writes": 31140,
+  "reads": 280260,
+  "error_rate_pct": 0,
+  "p50_ms": 54,
+  "p95_ms": 202.5,
+  "p99_ms": 393.2,
+  "max_ms": 6663.1
+}
